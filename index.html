@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projecte Web – GitHub Projects + Kanban</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes bounce-slow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-bounce-slow {
+      animation: bounce-slow 3s infinite;
+    }
+
+    .fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 1s forwards;
+    }
+
+    /* Delay helpers */
+    .delay-1 { animation-delay: 0.3s; }
+    .delay-2 { animation-delay: 0.6s; }
+    .delay-3 { animation-delay: 0.9s; }
+    .delay-4 { animation-delay: 1.2s; }
+
+    .feature-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s ease-out, transform 0.3s ease;
+    }
+
+    .feature-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hover effect to enlarge */
+    .feature-item:hover {
+      transform: scale(1.05);
+      background-color: #2d3748;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+  <!-- Header -->
+  <header class="text-center py-10 fade-in-up delay-1">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733553.png" alt="GitHub Logo" class="w-20 h-20 mx-auto mb-4 animate-bounce-slow">
+    <h1 class="text-5xl font-extrabold text-white drop-shadow-lg animate-pulse">Projecte de Gestió amb GitHub</h1>
+    <p class="text-lg text-gray-400 mt-4">Kanban aplicat a una Web Demo</p>
+  </header>
+
+  <!-- Secció Presentació -->
+  <section class="max-w-5xl mx-auto bg-gray-800 rounded-2xl shadow-2xl p-10 mb-10 fade-in-up delay-2">
+    <h2 class="text-3xl font-bold text-white mb-4">Presentació del Projecte</h2>
+    <p class="leading-relaxed text-gray-300 mb-6">
+      Aquest projecte mostra com utilitzar <span class="font-semibold text-white">GitHub Projects</span> amb la metodologia
+      <span class="font-semibold text-white">Kanban</span> per gestionar el desenvolupament d’una aplicació web senzilla.
+      L’objectiu és aprendre a planificar, assignar i seguir tasques de manera professional dins l’àmbit TIC.
+    </p>
+    <a href="#" class="inline-block bg-gray-700 hover:bg-gray-600 text-white font-semibold px-6 py-3 rounded-full shadow-lg transition">
+      Veure el repositori a GitHub
+    </a>
+  </section>
+
+  <!-- Secció Funcionalitats -->
+  <section class="max-w-5xl mx-auto bg-gray-800 rounded-2xl shadow-xl p-10 mb-10 fade-in-up delay-3">
+    <h2 class="text-3xl font-bold text-white mb-6">Funcionalitats del Projecte</h2>
+    <ul class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+      <li class="p-4 bg-gray-700 rounded-xl shadow-sm feature-item">✔ Integració amb GitHub Issues</li>
+      <li class="p-4 bg-gray-700 rounded-xl shadow-sm feature-item">✔ Tauler Kanban</li>
+      <li class="p-4 bg-gray-700 rounded-xl shadow-sm feature-item">✔ Automatitzacions</li>
+      <li class="p-4 bg-gray-700 rounded-xl shadow-sm feature-item">✔ Col·laboració en temps real</li>
+    </ul>
+  </section>
+
+  <!-- Secció Metodologia -->
+  <section class="max-w-5xl mx-auto bg-gray-800 rounded-2xl shadow-xl p-10 mb-10 fade-in-up delay-4">
+    <h2 class="text-3xl font-bold text-white mb-6">Metodologia de Treball</h2>
+    <p class="text-gray-300 leading-relaxed">
+      Hem triat la metodologia <span class="font-semibold text-white">Kanban</span> perquè ens permet un seguiment visual i continu
+      de totes les tasques. Les columnes del tauler representen l’estat del treball (Per fer, En procés, Fet), i així
+      el flux és més àgil, flexible i transparent per a tot l’equip.
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center text-gray-400 py-6 bg-gray-950 fade-in-up delay-4">
+    <p>Anas i Walid – ASIX – M14 Projecte | Curs 2025–2026</p>
+  </footer>
+
+  <script>
+    // Scroll animation for features
+    const items = document.querySelectorAll('.feature-item');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.5 });
+
+    items.forEach(item => { observer.observe(item); });
+  </script>
+</body>
+</html>
